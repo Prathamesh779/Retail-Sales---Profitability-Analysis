@@ -1,0 +1,3 @@
+1. Certain sub-categories consistently generated losses.
+2. A small number of customers contributed significant revenue.
+3. Sales showed seasonal trends over time.
