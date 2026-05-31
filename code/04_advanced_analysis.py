@@ -3,23 +3,14 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import os
 
-# Create visuals folder
 os.makedirs("visuals", exist_ok=True)
 
-# Load cleaned dataset
 df = pd.read_csv("data/cleaned_superstore.csv")
 
-# Set style
 sns.set_style("whitegrid")
 
-# -----------------------------------
-# 1. Monthly Sales Trend
-# -----------------------------------
-
-# Convert order date
 df['Order Date'] = pd.to_datetime(df['Order Date'])
 
-# Extract month-year
 df['Month-Year'] = df['Order Date'].dt.to_period('M')
 
 monthly_sales = df.groupby('Month-Year')['Sales'].sum()
@@ -35,10 +26,6 @@ plt.ylabel("Sales")
 plt.savefig("visuals/monthly_sales_trend.png", bbox_inches='tight')
 
 plt.show()
-
-# -----------------------------------
-# 2. Top 10 Customers by Sales
-# -----------------------------------
 
 top_customers = (
     df.groupby('Customer Name')['Sales']
@@ -61,10 +48,6 @@ plt.ylabel("Customer")
 plt.savefig("visuals/top_customers.png", bbox_inches='tight')
 
 plt.show()
-
-# -----------------------------------
-# 3. Loss-Making Products
-# -----------------------------------
 
 loss_products = (
     df.groupby('Sub-Category')['Profit']
